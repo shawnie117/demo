@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "sourceHash": "aa8c52f02e7c0d981d4602a73ae089c67f6a78f011e3eafcbab0d0fcd43bad28",
+  "audioHash": "65ded1caae3b95979426a746b3dd66e9171fe492656cbfbfb167972c908610ae",
+  "model": "eleven_v4_turbo",
+  "voice": "hpp4J3VqNfWAUOO0d1Us",
+  "speed": 0.88,
+  "language": "mr",
+  "segments": [
+    {
+      "id": "f09-01",
+      "start": 0,
+      "end": 9.36,
+      "at": 0,
+      "pauseAt": 9.29
+    },
+    {
+      "id": "f09-02",
+      "start": 9.44,
+      "end": 17.92,
+      "at": 9.44,
+      "pauseAt": null
+    }
+  ],
+  "creditsEstimated": 116,
+  "continuous": true
+}

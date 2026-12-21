@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "sourceHash": "0e677df17bd4de66d8217eb9041dc18a4f58146ae4c2e6ec51fd0df8e76e1f75",
+  "audioHash": "dd73d1b7f24150eae2787d9dc156d9ccb2f0f7d4e22a6afac1c7c7e6e01e3e31",
+  "model": "eleven_v4_turbo",
+  "voice": "hpp4J3VqNfWAUOO0d1Us",
+  "speed": 0.88,
+  "language": "hi",
+  "segments": [
+    {
+      "id": "f23-01",
+      "start": 0,
+      "end": 5.2,
+      "at": 0.56,
+      "pauseAt": 5.26
+    },
+    {
+      "id": "f23-02",
+      "start": 5.52,
+      "end": 10,
+      "at": 6.2,
+      "pauseAt": 10.21
+    },
+    {
+      "id": "f23-03",
+      "start": 10.48,
+      "end": 13.36,
+      "at": 11.2,
+      "pauseAt": 13.4
+    },
+    {
+      "id": "f23-04",
+      "start": 13.6,
+      "end": 19.36,
+      "at": 15.44,
+      "pauseAt": 19.28
+    },
+    {
+      "id": "f23-05",
+      "start": 19.44,
+      "end": 22.8,
+      "at": 20.32,
+      "pauseAt": 22.755
+    },
+    {
+      "id": "f23-06",
+      "start": 22.88,
+      "end": 27.12,
+      "at": 23.84,
+      "pauseAt": 27.08
+    },
+    {
+      "id": "f23-07",
+      "start": 27.2,
+      "end": 30.4,
+      "at": 28.16,
+      "pauseAt": 30.305
+    },
+    {
+      "id": "f23-08",
+      "start": 30.48,
+      "end": 34.08,
+      "at": 31.2,
+      "pauseAt": 34.03
+    },
+    {
+      "id": "f23-09",
+      "start": 34.16,
+      "end": 38.24,
+      "at": 35.6,
+      "pauseAt": 38.16
+    },
+    {
+      "id": "f23-10",
+      "start": 38.32,
+      "end": 42.48,
+      "at": 39.12,
+      "pauseAt": 42.425
+    },
+    {
+      "id": "f23-11",
+      "start": 42.56,
+      "end": 48.88,
+      "at": 47.76,
+      "pauseAt": 48.82
+    },
+    {
+      "id": "f23-12",
+      "start": 49,
+      "end": 52.56,
+      "at": 49.76,
+      "pauseAt": 52.495
+    },
+    {
+      "id": "f23-13",
+      "start": 52.68,
+      "end": 56.64,
+      "at": 53.68,
+      "pauseAt": 56.56
+    },
+    {
+      "id": "f23-14",
+      "start": 56.68,
+      "end": 71.92,
+      "at": 56.68,
+      "pauseAt": null
+    }
+  ],
+  "creditsEstimated": 484,
+  "continuous": true
+}

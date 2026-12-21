@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "sourceHash": "a58160613a5bd81907c6efa0c0d8f7d01d9bbb41f73808953804249455a9402f",
+  "audioHash": "5c8a5cadafeaf5f2617e8302425ebaa85339e5d3435832ebc137ee309b285185",
+  "model": "eleven_v4_turbo",
+  "voice": "hpp4J3VqNfWAUOO0d1Us",
+  "speed": 0.88,
+  "language": "mr",
+  "segments": [
+    {
+      "id": "f08-01",
+      "start": 0,
+      "end": 7.76,
+      "at": 0,
+      "pauseAt": 7.96
+    },
+    {
+      "id": "f08-02",
+      "start": 8.24,
+      "end": 14.32,
+      "at": 9.92,
+      "typingTimes": [
+        9.92,
+        9.98,
+        10.04,
+        10.1,
+        10.16,
+        10.32,
+        10.373,
+        10.427,
+        10.48,
+        10.533,
+        10.587,
+        10.64,
+        10.72
+      ],
+      "pauseAt": 14.51
+    },
+    {
+      "id": "f08-03",
+      "start": 14.8,
+      "end": 17.6,
+      "at": 16.32,
+      "pauseAt": 17.66
+    },
+    {
+      "id": "f08-04",
+      "start": 17.84,
+      "end": 20.64,
+      "at": 19.44,
+      "pauseAt": 20.825
+    },
+    {
+      "id": "f08-05",
+      "start": 21.04,
+      "end": 27.04,
+      "at": 22.72,
+      "pauseAt": 27.05
+    },
+    {
+      "id": "f08-06",
+      "start": 27.28,
+      "end": 34.88,
+      "at": 28.48,
+      "pauseAt": 34.895
+    },
+    {
+      "id": "f08-07",
+      "start": 35.12,
+      "end": 39.2,
+      "at": 35.12,
+      "pauseAt": null
+    }
+  ],
+  "creditsEstimated": 258,
+  "continuous": true
+}
