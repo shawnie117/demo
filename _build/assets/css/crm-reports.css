@@ -1,0 +1,675 @@
+/*
+ * MI-BTrack CRM - Shared Report UI Standardization
+ * Author: Shawn Arakal | Date: 14 Dec 2026
+ *
+ * Unifies summary & analytics report top spacing, header alignment, typography,
+ * controls, KPI cards, panel styling, right-gutter clearance for floating footer
+ * icons, and tablet responsive breakpoints without altering report logic.
+ */
+
+.crm-report-page {
+    padding: 0 0 18px 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+    .crm-report-page {
+        padding-right: 46px;
+    }
+}
+
+.crm-report-header {
+    background: #ffffff;
+    border: 1px solid #e7ecf1;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.crm-report-title-wrap {
+    min-width: min(100%, 220px);
+}
+
+.crm-report-title {
+    margin: 0;
+    color: #233043;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.crm-report-subtitle {
+    margin: 3px 0 0;
+    color: #5e6773;
+    font-size: 12.5px;
+    line-height: 1.35;
+}
+
+.crm-report-filter,
+.crm-report-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.crm-report-filter-label {
+    color: #5e6773;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.crm-report-date-field {
+    position: relative;
+    display: inline-block;
+}
+
+.crm-report-date-field i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0ea5a4;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.crm-report-date-input {
+    width: 132px;
+    height: 34px;
+    border: 1px solid #d0d5dd;
+    border-radius: 4px;
+    color: #1e293b;
+    padding: 6px 10px 6px 28px;
+    background: #ffffff;
+    font-size: 12.5px;
+    font-weight: 500;
+    box-sizing: border-box;
+}
+
+.crm-report-select {
+    height: 34px;
+    border: 1px solid #d0d5dd;
+    border-radius: 4px;
+    color: #1e293b;
+    padding: 5px 8px;
+    background: #ffffff;
+    font-size: 12.5px;
+    font-weight: 500;
+    box-sizing: border-box;
+}
+
+.crm-report-btn,
+.crm-report-refresh-btn {
+    height: 34px;
+    border: 1px solid #2c88c7;
+    border-radius: 4px;
+    color: #ffffff;
+    background: #3598dc;
+    padding: 0 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.crm-report-btn:hover,
+.crm-report-refresh-btn:hover,
+.crm-report-btn:focus,
+.crm-report-refresh-btn:focus {
+    background: #22709f;
+    border-color: #1a5a80;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.crm-report-btn-secondary {
+    background: #ffffff;
+    border-color: #d0d5dd;
+    color: #344054;
+}
+
+.crm-report-btn-secondary:hover,
+.crm-report-btn-secondary:focus {
+    background: #f5f7fa;
+    border-color: #bfc8d4;
+    color: #1e293b;
+}
+
+/* Harmonized summary page panels & cards across Lead / Ticket / Employee / Performance / ROI / Customer ROI reports */
+.crm-report-page .ticket-summary-page,
+.crm-report-page .emp-summary-page,
+.crm-report-page .perf-page,
+.crm-report-page .cust-roi-page {
+    padding: 0 !important;
+}
+
+.crm-report-page .ticket-summary-header,
+.crm-report-page .emp-summary-header,
+.crm-report-page .perf-header-card,
+.crm-report-page .cust-roi-header {
+    background: #ffffff;
+    border: 1px solid #e7ecf1;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.crm-report-page .ticket-summary-title,
+.crm-report-page .emp-summary-title,
+.crm-report-page .perf-title,
+.crm-report-page .cust-roi-title {
+    margin: 0;
+    color: #233043;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+.crm-report-page .ticket-summary-subtitle,
+.crm-report-page .emp-summary-subtitle,
+.crm-report-page .perf-subtitle,
+.crm-report-page .cust-roi-subtitle {
+    margin-top: 3px;
+    color: #5e6773;
+    font-size: 12.5px;
+    line-height: 1.35;
+}
+
+.crm-report-page .ticket-panel,
+.crm-report-page .emp-panel,
+.crm-report-page .perf-scorecard,
+.crm-report-page .cust-roi-panel,
+.crm-report-page .panel {
+    border: 1px solid #e7ecf1;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.crm-report-page .ticket-panel-head,
+.crm-report-page .emp-panel-head,
+.crm-report-page .cust-roi-panel-head,
+.crm-report-page .panel-head {
+    padding: 13px 16px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.crm-report-page .ticket-panel-title,
+.crm-report-page .emp-panel-title,
+.crm-report-page .cust-roi-panel-title,
+.crm-report-page .panel-title {
+    color: #233043;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.crm-report-page .ticket-panel-subtitle,
+.crm-report-page .emp-panel-subtitle,
+.crm-report-page .cust-roi-panel-subtitle,
+.crm-report-page .panel-sub {
+    color: #5e6773;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.crm-report-page .ticket-kpi-card,
+.crm-report-page .emp-kpi-card,
+.crm-report-page .cust-roi-kpi-card,
+.crm-report-page .kpi-card {
+    border: 1px solid #e7ecf1;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.crm-report-page .ticket-kpi-label,
+.crm-report-page .emp-kpi-label,
+.crm-report-page .cust-roi-kpi-label,
+.crm-report-page .kpi-label {
+    color: #667085;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.crm-report-page .ticket-kpi-value,
+.crm-report-page .cust-roi-kpi-value,
+.crm-report-page .kpi-value {
+    color: #182230;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.crm-report-page .ticket-data-table th,
+.crm-report-page .emp-data-table th,
+.crm-report-page .cust-roi-table th,
+.crm-report-page .data-table th {
+    background: #f8fafc;
+    color: #667085;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.25px;
+    border-bottom: 1px solid #e6ebf2;
+}
+
+.crm-report-page .ticket-refresh-btn,
+.crm-report-page .emp-refresh-btn,
+.crm-report-page .perf-btn-primary {
+    height: 34px;
+    border-radius: 4px;
+    background: #3598dc;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 0 13px;
+}
+
+.crm-report-page .ticket-refresh-btn:hover,
+.crm-report-page .emp-refresh-btn:hover,
+.crm-report-page .perf-btn-primary:hover {
+    background: #22709f;
+}
+
+.crm-report-page .ticket-date-input,
+.crm-report-page .emp-date-input,
+.crm-report-page .emp-select-input,
+.crm-report-page .cust-roi-date-input {
+    height: 34px;
+    border-radius: 4px;
+    font-size: 12.5px;
+}
+
+/* Dynamic container-aware grids & cards (reflows cleanly on zoom, window resize, & sidebar toggle) */
+.crm-report-page .ticket-kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)) !important;
+    width: 100%;
+}
+
+/* Updated by Shawn Peter Arakal | Date: 2026-12-15 : Keep 5-card Lead Analysis KPI row in one horizontal line on desktop */
+@media (min-width: 992px) {
+    .crm-report-page .lead-summary-kpi-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 12px;
+    }
+
+    .crm-report-page .lead-summary-kpi-grid .ticket-kpi-card {
+        padding: 14px 12px;
+        min-height: 118px;
+        min-width: 0;
+    }
+
+    .crm-report-page .lead-summary-kpi-grid .ticket-kpi-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .crm-report-page .lead-summary-kpi-grid .ticket-kpi-value {
+        margin-top: 12px;
+        font-size: clamp(24px, 2.2vw, 32px);
+    }
+}
+
+.crm-report-page .emp-kpi-grid,
+.crm-report-page .cust-roi-kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)) !important;
+    width: 100%;
+}
+
+.crm-report-page .kpi-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)) !important;
+    width: 100%;
+}
+
+.crm-report-page .crm-report-2col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)) !important;
+    gap: 16px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.crm-report-page .crm-report-2col > * {
+    min-width: 0;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.crm-report-page .crm-report-2col > * > .ticket-panel-body,
+.crm-report-page .crm-report-2col > * > .emp-panel-body,
+.crm-report-page .crm-report-2col > * > .panel-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.crm-report-page .ticket-panel,
+.crm-report-page .emp-panel,
+.crm-report-page .cust-roi-panel,
+.crm-report-page .panel {
+    container-type: inline-size;
+    container-name: crm-panel;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.crm-report-page .cust-roi-status-layout {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    align-items: center;
+    gap: 12px 16px !important;
+    min-height: 200px;
+    padding: 16px !important;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.crm-report-page .cust-roi-donut {
+    width: clamp(88px, 26cqi, 140px);
+    height: clamp(88px, 26cqi, 140px);
+    flex-shrink: 0;
+    margin: 0 auto;
+}
+
+.crm-report-page .cust-roi-donut-inner {
+    width: 66%;
+    height: 66%;
+}
+
+.crm-report-page .cust-roi-status-item,
+.crm-report-page .cust-roi-bar-row {
+    grid-template-columns: minmax(78px, 110px) minmax(20px, 1fr) 40px !important;
+    min-width: 0;
+    width: 100%;
+}
+
+.crm-report-page .cust-roi-status-item > span,
+.crm-report-page .cust-roi-bar-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.crm-report-page .ticket-panel-body {
+    padding: 16px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.crm-report-page .ticket-status-layout {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    align-items: center;
+    gap: 12px 16px !important;
+    min-height: 200px;
+    padding: 0 !important;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.crm-report-page .ticket-donut {
+    width: clamp(88px, 26cqi, 146px);
+    height: clamp(88px, 26cqi, 146px);
+    flex-shrink: 0;
+    margin: 0 auto;
+}
+
+.crm-report-page .ticket-donut-inner {
+    width: 66%;
+    height: 66%;
+}
+
+.crm-report-page .ticket-donut-total {
+    font-size: clamp(18px, 5cqi, 28px);
+}
+
+.crm-report-page .ticket-status-list {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.crm-report-page .ticket-status-item {
+    display: grid !important;
+    grid-template-columns: minmax(78px, 98px) minmax(20px, 1fr) 38px !important;
+    align-items: center;
+    gap: 6px 8px !important;
+    min-width: 0;
+    width: 100%;
+    font-size: 12.5px;
+}
+
+.crm-report-page .ticket-status-item > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.crm-report-page .ticket-status-item > strong {
+    white-space: nowrap;
+    text-align: right;
+}
+
+.crm-report-page .ticket-employee-bars {
+    padding: 0 4px 0 0 !important;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    max-height: 280px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.crm-report-page .ticket-employee-bar-row {
+    display: grid !important;
+    grid-template-columns: minmax(84px, 36%) minmax(24px, 1fr) auto !important;
+    align-items: center;
+    gap: 8px 10px !important;
+    min-width: 0;
+    width: 100%;
+}
+
+.crm-report-page .ticket-employee-bar-row > strong {
+    min-width: 28px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.crm-report-page .emp-chart-layout {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    gap: 16px 20px;
+    align-items: center;
+    min-width: 0;
+}
+
+.crm-report-page .emp-donut {
+    width: clamp(106px, 26cqi, 134px);
+    height: clamp(106px, 26cqi, 134px);
+}
+
+.crm-report-page .emp-donut-inner {
+    width: 67%;
+    height: 67%;
+}
+
+.crm-report-page .emp-dept-row {
+    grid-template-columns: minmax(82px, 125px) minmax(24px, 1fr) auto !important;
+    min-width: 0;
+}
+
+.crm-report-page .emp-bar-row {
+    grid-template-columns: minmax(88px, 36%) minmax(24px, 1fr) auto !important;
+    min-width: 0;
+}
+
+.crm-report-page .donut-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 24px;
+}
+
+.crm-report-page .bar-name {
+    width: clamp(80px, 28%, 130px);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.crm-report-page .bar-count {
+    width: auto;
+    min-width: 28px;
+    white-space: nowrap;
+}
+
+.crm-report-page .ticket-roi-table-wrap,
+.crm-report-page .ticket-table-wrap,
+.crm-report-page .emp-table-wrap,
+.crm-report-page .cust-roi-table-wrap,
+.crm-report-page .cust-roi-details-wrap,
+.crm-report-page .tbl-scroll {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+}
+
+.crm-report-page .ticket-summary-inline-filter,
+.crm-report-page .ticket-summary-inline-filter.search,
+.crm-report-page .emp-search-filter {
+    min-width: min(100%, 200px) !important;
+    max-width: 100%;
+    flex: 1 1 200px;
+}
+
+.crm-report-page .ticket-summary-filter-group {
+    max-width: 100%;
+    min-width: 0;
+}
+
+@container crm-panel (max-width: 315px) {
+    .crm-report-page .ticket-panel-body,
+    .crm-report-page .emp-panel-body {
+        padding: 14px;
+    }
+
+    .crm-report-page .ticket-status-layout,
+    .crm-report-page .emp-chart-layout,
+    .crm-report-page .cust-roi-status-layout {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px !important;
+        min-height: 0;
+    }
+
+    .crm-report-page .ticket-donut {
+        width: 130px;
+        height: 130px;
+    }
+
+    .crm-report-page .ticket-status-list {
+        width: 100%;
+    }
+
+    .crm-report-page .ticket-status-item {
+        grid-template-columns: minmax(76px, 98px) minmax(20px, 1fr) 38px !important;
+        gap: 8px !important;
+        font-size: 12.5px;
+    }
+}
+
+/* Tablet and mobile responsive standardization (768px - 1366px) */
+@media (max-width: 1366px) {
+    .crm-report-header,
+    .crm-report-page .ticket-summary-header,
+    .crm-report-page .emp-summary-header,
+    .crm-report-page .perf-header-card {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .crm-report-page .emp-filter-group {
+        flex-wrap: wrap;
+        width: auto;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 1099px) {
+    .crm-report-header,
+    .crm-report-page .ticket-summary-header,
+    .crm-report-page .emp-summary-header,
+    .crm-report-page .perf-header-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .crm-report-filter,
+    .crm-report-actions,
+    .crm-report-page .ticket-filter,
+    .crm-report-page .emp-filter-group,
+    .crm-report-page .perf-filter-bar {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 767px) {
+    .crm-report-page {
+        padding: 0 0 14px 0;
+    }
+
+    .crm-report-page .ticket-status-layout,
+    .crm-report-page .emp-chart-layout {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .crm-report-date-input,
+    .crm-report-refresh-btn {
+        width: 100%;
+    }
+}
