@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "sourceHash": "567e1ac1b11ea32849f1272d754c3bbf73e49ec555141d7c61a59540061a7ae2",
+  "audioHash": "e896abc2ef85fc5b95016c031515b9a8ff672e74382b2f976ddbc913ec599b1a",
+  "model": "eleven_v4_turbo",
+  "voice": "hpp4J3VqNfWAUOO0d1Us",
+  "speed": 0.88,
+  "language": "mr",
+  "segments": [
+    {
+      "id": "f18-01",
+      "start": 0,
+      "end": 7.44,
+      "at": 0,
+      "pauseAt": 7.395
+    },
+    {
+      "id": "f18-02",
+      "start": 7.52,
+      "end": 12.48,
+      "at": 7.52,
+      "pauseAt": 12.43
+    },
+    {
+      "id": "f18-03",
+      "start": 12.56,
+      "end": 20.48,
+      "at": 13.6,
+      "pauseAt": 20.425
+    },
+    {
+      "id": "f18-04",
+      "start": 20.56,
+      "end": 24.4,
+      "at": 20.56,
+      "pauseAt": 24.36
+    },
+    {
+      "id": "f18-05",
+      "start": 24.48,
+      "end": 31.2,
+      "at": 25.92,
+      "pauseAt": 31.155
+    },
+    {
+      "id": "f18-06",
+      "start": 31.28,
+      "end": 36.64,
+      "at": 31.28,
+      "pauseAt": null
+    }
+  ],
+  "creditsEstimated": 235,
+  "continuous": true
+}
