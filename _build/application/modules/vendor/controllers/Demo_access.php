@@ -39,6 +39,19 @@ class Demo_access extends MY_Controller
                 } elseif ($action === 'sign-out') {
                     $this->session->unset_userdata(array('demo_access_admin', 'demo_access_token'));
                     $this->session->sess_regenerate(true);
+                } elseif ($action === 'change-admin-password') {
+                    $newVersion = DemoAccounts::changeAdminPassword(
+                        (string) $this->input->post('new_password'),
+                        (string) $this->input->post('confirm_password')
+                    );
+                    $this->session->sess_regenerate(true);
+                    $this->session->set_userdata(array(
+                        'demo_access_admin' => $newVersion,
+                        'demo_access_token' => bin2hex(random_bytes(32)),
+                    ));
+                    $this->session->set_flashdata('demo_access_notice', 'Permanent admin password saved.');
+                } elseif (DemoAccounts::adminMustChangePassword()) {
+                    throw new InvalidArgumentException('Set your permanent admin password before managing logins.');
                 } elseif ($action === 'reveal') {
                     $username = (string) $this->input->post('username');
                     $revealed = array('username' => $username, 'password' => DemoAccounts::revealPassword($username));
@@ -61,10 +74,13 @@ class Demo_access extends MY_Controller
                 return;
             }
         }
+        $mustChange = $authorized && DemoAccounts::adminMustChangePassword();
         $this->load->view('dashboard/demo_access', array(
             'token' => $token,
             'authorized' => $authorized,
-            'accounts' => $authorized ? DemoAccounts::listAccounts() : array(),
+            'must_change' => $mustChange,
+            'has_admin' => DemoAccounts::hasConfiguredAdmin(),
+            'accounts' => ($authorized && !$mustChange) ? DemoAccounts::listAccounts() : array(),
             'industries' => DemoIndustry::profiles(),
             'revealed' => $revealed,
             'notice' => $this->session->flashdata('demo_access_notice'),

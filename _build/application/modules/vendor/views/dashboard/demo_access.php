@@ -51,11 +51,27 @@
     <?php if ($notice): ?><p role="status"><?php echo html_escape($notice); ?></p><?php endif; ?>
     <?php if ($error): ?><p role="alert" class="error"><?php echo html_escape($error); ?></p><?php endif; ?>
     <?php if (!$authorized): ?>
-        <form method="post" class="card actions">
-            <input type="hidden" name="token" value="<?php echo html_escape($token); ?>">
-            <label>Admin password <input type="password" name="password" autocomplete="current-password" required></label>
-            <button name="action" value="sign-in">Sign in</button>
-        </form>
+        <section class="card">
+            <form method="post" class="actions">
+                <input type="hidden" name="token" value="<?php echo html_escape($token); ?>">
+                <label>Admin password <input type="password" name="password" autocomplete="current-password" required></label>
+                <button name="action" value="sign-in">Sign in</button>
+            </form>
+            <?php if (empty($has_admin)): ?>
+                <p class="muted" style="margin:12px 0 0">First time setup: sign in with default password <code>admin123</code> to set your permanent admin password.</p>
+            <?php endif; ?>
+        </section>
+    <?php elseif (!empty($must_change)): ?>
+        <section class="card">
+            <h2>Set your permanent admin password (one-time setup)</h2>
+            <p class="muted">You signed in with the temporary default password. Choose a permanent password (8–72 characters) different from <code>admin123</code> before managing CRM logins.</p>
+            <form method="post" class="actions">
+                <input type="hidden" name="token" value="<?php echo html_escape($token); ?>">
+                <label>New permanent password <input type="password" name="new_password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+                <label>Confirm password <input type="password" name="confirm_password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+                <button name="action" value="change-admin-password">Save permanent password</button>
+            </form>
+        </section>
     <?php else: ?>
         <section class="card">
             <h2>Create a CRM login</h2>
@@ -144,6 +160,17 @@
                 </details>
             </section>
         <?php endif; ?>
+        <section class="card">
+            <details>
+                <summary>Change admin password</summary>
+                <form method="post" class="actions" style="margin-top:12px">
+                    <input type="hidden" name="token" value="<?php echo html_escape($token); ?>">
+                    <label>New permanent password <input type="password" name="new_password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+                    <label>Confirm password <input type="password" name="confirm_password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+                    <button class="secondary" name="action" value="change-admin-password">Update admin password</button>
+                </form>
+            </details>
+        </section>
     <?php endif; ?>
 </main>
 </body>

@@ -4,6 +4,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class DemoAccounts
 {
+    const DEFAULT_ADMIN_PASSWORD = 'admin123';
+
     private static function directory()
     {
         return getenv('MIB_DEMO_ACCESS_DIR') ?: dirname(__DIR__, 3) . '/.demo-access';
@@ -33,6 +35,10 @@ class DemoAccounts
         $htaccess = $dir . '/.htaccess';
         if (!is_file($htaccess)) {
             @file_put_contents($htaccess, "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\nOptions -Indexes\n");
+        }
+        $webConfig = $dir . '/web.config';
+        if (!is_file($webConfig)) {
+            @file_put_contents($webConfig, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration>\n  <system.webServer>\n    <directoryBrowse enabled=\"false\" />\n    <security>\n      <authorization>\n        <remove users=\"*\" />\n        <add accessType=\"Deny\" users=\"*\" />\n      </authorization>\n      <requestFiltering>\n        <hiddenSegments>\n          <add segment=\"accounts.json\" />\n          <add segment=\"accounts.lock\" />\n          <add segment=\"password.key\" />\n        </hiddenSegments>\n      </requestFiltering>\n    </security>\n  </system.webServer>\n</configuration>\n");
         }
         $lock = fopen($dir . '/accounts.lock', 'c');
         if (!$lock) { throw new RuntimeException('Could not open the demo account store.'); }
@@ -115,8 +121,30 @@ class DemoAccounts
         return 'Active';
     }
 
+    private static function ensureDefaultViewer(&$data)
+    {
+        if (!empty($data['accounts'])) { return; }
+        $zone = new DateTimeZone('Asia/Kolkata');
+        $expires = (new DateTimeImmutable('2028-12-31T23:59', $zone))->getTimestamp();
+        $account = array(
+            'user_id' => (string) $data['next_id']++,
+            'expires' => $expires,
+            'revoked' => false,
+            'version' => 1,
+            'industry' => '',
+        );
+        self::setPassword($account, self::DEFAULT_ADMIN_PASSWORD);
+        $data['accounts']['admin'] = $account;
+    }
+
     public static function authenticate($username, $password)
     {
+        $path = self::directory() . '/accounts.json';
+        if (!is_file($path) && strtolower(trim((string) $username)) === 'admin' && hash_equals(self::DEFAULT_ADMIN_PASSWORD, (string) $password)) {
+            self::update(function (&$data) {
+                self::ensureDefaultViewer($data);
+            });
+        }
         $account = self::load()['accounts'][$username] ?? null;
         if (!$account || self::status($account) !== 'Active') { return null; }
         if (!isset($account['hash']) || !password_verify($password, $account['hash'])) { return null; }
@@ -212,13 +240,66 @@ class DemoAccounts
             $data['admin'] = array(
                 'hash' => password_hash($password, PASSWORD_DEFAULT),
                 'version' => ($data['admin']['version'] ?? 0) + 1,
+                'must_change' => false,
             );
         });
+    }
+
+    public static function hasConfiguredAdmin()
+    {
+        $admin = self::load()['admin'];
+        return is_array($admin) && !empty($admin['hash']) && empty($admin['must_change']);
+    }
+
+    public static function adminMustChangePassword()
+    {
+        $admin = self::load()['admin'];
+        return !$admin || !empty($admin['must_change']);
+    }
+
+    public static function changeAdminPassword($newPassword, $confirmPassword)
+    {
+        if (!is_string($newPassword) || strlen($newPassword) < 8 || strlen($newPassword) > 72 || trim($newPassword) !== $newPassword || strpos($newPassword, "\0") !== false) {
+            throw new InvalidArgumentException('Use a password of 8–72 bytes with no leading or trailing spaces.');
+        }
+        if ($newPassword !== (string) $confirmPassword) {
+            throw new InvalidArgumentException('The new password and confirmation do not match.');
+        }
+        if (hash_equals(self::DEFAULT_ADMIN_PASSWORD, $newPassword)) {
+            throw new InvalidArgumentException('Choose a new permanent password different from the default.');
+        }
+        $version = null;
+        self::update(function (&$data) use ($newPassword, &$version) {
+            $version = ($data['admin']['version'] ?? 0) + 1;
+            $data['admin'] = array(
+                'hash' => password_hash($newPassword, PASSWORD_DEFAULT),
+                'version' => $version,
+                'must_change' => false,
+            );
+        });
+        return $version;
     }
 
     public static function adminSignIn($password)
     {
         $admin = self::load()['admin'];
+        if (!$admin) {
+            if (!hash_equals(self::DEFAULT_ADMIN_PASSWORD, (string) $password)) { return null; }
+            $version = null;
+            self::update(function (&$data) use (&$version) {
+                if (!$data['admin']) {
+                    $data['admin'] = array(
+                        'hash' => password_hash(self::DEFAULT_ADMIN_PASSWORD, PASSWORD_DEFAULT),
+                        'version' => 1,
+                        'must_change' => true,
+                    );
+                    self::ensureDefaultViewer($data);
+                    $version = 1;
+                }
+            });
+            if ($version !== null) { return $version; }
+            $admin = self::load()['admin'];
+        }
         return $admin && password_verify($password, $admin['hash']) ? $admin['version'] : null;
     }
 
